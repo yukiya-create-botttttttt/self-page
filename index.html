@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SELF / SIGNAL — 自我訊號 | An Exhibition of One Individual</title>
+  <meta name="description"
+    content="SELF / SIGNAL (自我訊號) — A digital art exhibition exploring one individual through experimental graphic design, spatial camera motion, and interactive curation." />
+  <meta name="theme-color" content="#E60012" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23171717'/%3E%3Cpath d='M50 8C52 36 64 48 92 50C64 52 52 64 50 92C48 64 36 52 8 50C36 48 48 36 50 8Z' fill='%23E60012'/%3E%3C/svg%3E" />
+
+  <!-- Editorial & Experimental Typefaces -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@400;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-SGTVBU53.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/motion-0gmwsaHb.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-DbMqfKem.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-Bz1uSEWF.css">
+</head>
+
+<body>
+  <!-- Procedural Paper & Halftone Film Grain Overlay -->
+  <div class="risograph-grain" aria-hidden="true"></div>
+
+  <!-- Custom Exhibition Cursor -->
+  <div class="exhibit-cursor" id="exhibitCursor" aria-hidden="true">
+    <span class="cursor-crosshair"></span>
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Preloader: Signal Calibration -->
+  <div class="preloader" id="preloader" role="status" aria-label="Loading Exhibition">
+    <div class="preloader-curtain preloader-curtain--top"></div>
+    <div class="preloader-curtain preloader-curtain--bottom"></div>
+    <div class="preloader-core">
+      <div class="preloader-meta">
+        <span>CALIBRATING SIGNAL // ARCHIVE SS-001</span>
+        <span id="preloaderPercent">000%</span>
+      </div>
+      <div class="preloader-bar">
+        <div class="preloader-bar-fill" id="preloaderBar"></div>
+      </div>
+      <div class="preloader-title">
+        <span>SELF / SIGNAL</span>
+        <span class="preloader-zh">自我訊號</span>
+      </div>
+      <div class="preloader-sub">PERSONAL EXHIBITION / VOL.001 — INITIALIZING GALLERY SPACE</div>
+    </div>
+  </div>
+
+  <!-- Fixed Architectural Exhibition Chrome -->
+  <header class="site-chrome" id="siteChrome">
+    <a href="#entrance" class="chrome-brand" data-cursor="TOP">
+      <span class="brand-sigil" aria-hidden="true">✦</span>
+      <span class="brand-text">SELF / SIGNAL</span>
+      <span class="brand-vol">VOL.001</span>
+    </a>
+
+    <div class="chrome-room-readout" aria-live="polite">
+      <span class="readout-dot" aria-hidden="true"></span>
+      <span id="activeRoomCode">ROOM 00</span>
+      <span class="readout-sep">//</span>
+      <span id="activeRoomName">ENTRANCE</span>
+    </div>
+
+    <div class="chrome-actions">
+      <div class="chrome-progress-wrap" aria-label="Exhibition scroll progress">
+        <span class="progress-pct" id="progressPct">00%</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <button type="button" class="chrome-grid-btn" id="gridToggleBtn" aria-pressed="false"
+        title="Toggle Architectural Grid Overlay" data-cursor="GRID">
+        <span>#GRID</span>
+      </button>
+      <button type="button" class="chrome-menu-btn" id="navToggleBtn" aria-expanded="false" aria-controls="navOverlay"
+        data-cursor="INDEX">
+        <span class="menu-btn-label">INDEX</span>
+        <span class="menu-btn-bars" aria-hidden="true">
+          <i></i><i></i>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Architectural Grid Inspection Overlay (Toggleable) -->
+  <div class="arch-grid-overlay" id="archGridOverlay" aria-hidden="true">
+    <div class="arch-grid-cols">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- Full-Screen Exhibition Index Overlay -->
+  <nav class="nav-overlay" id="navOverlay" aria-label="Exhibition Rooms Navigation" hidden>
+    <div class="nav-overlay-inner">
+      <div class="nav-overlay-header">
+        <span>EXHIBITION FLOORPLAN // INDEX</span>
+        <button type="button" class="nav-close-btn" id="navCloseBtn" data-cursor="CLOSE">CLOSE [ESC]</button>
+      </div>
+      <ol class="nav-room-list" id="navRoomList"></ol>
+      <div class="nav-overlay-footer">
+        <span>SUBJECT: 謝佳珍 / HSIEH CHIA-CHEN</span>
+        <span>AN EXHIBITION OF ONE INDIVIDUAL.</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Floating Side Room Stepper -->
+  <aside class="room-rail" id="roomRail" aria-label="Section Progress Rail"></aside>
+
+  <!-- Main Continuous Exhibition Flow -->
+  <main id="exhibitionMain">
+    <!-- SECTION 00: ENTRANCE -->
+    <section id="entrance" class="exhibit-section section-entrance" data-room-index="00" data-room-name="ENTRANCE">
+    </section>
+
+    <!-- SECTION 01: PROLOGUE (3D Camera Push-In) -->
+    <section id="prologue" class="exhibit-section section-prologue" data-room-index="01" data-room-name="PROLOGUE">
+    </section>
+
+    <!-- SECTION 02: IDENTITY -->
+    <section id="identity" class="exhibit-section section-identity" data-room-index="02" data-room-name="IDENTITY">
+    </section>
+
+    <!-- SECTION 03: INFLUENCES -->
+    <section id="influences" class="exhibit-section section-influences" data-room-index="03"
+      data-room-name="INFLUENCES"></section>
+
+    <!-- SECTION 04: CREATIONS -->
+    <section id="creations" class="exhibit-section section-creations" data-room-index="04" data-room-name="CREATIONS">
+    </section>
+
+    <!-- SECTION 05: BECOMING -->
+    <section id="becoming" class="exhibit-section section-becoming" data-room-index="05" data-room-name="BECOMING">
+    </section>
+  </main>
+
+  <!-- Exhibit Detail Inspection Modal -->
+  <div class="exhibit-modal" id="exhibitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="exhibit-modal-backdrop" id="modalBackdrop"></div>
+    <div class="exhibit-modal-panel" id="modalPanel"></div>
+  </div>
+
+</body>
+
+</html>
